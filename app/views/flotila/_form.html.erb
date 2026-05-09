@@ -1,0 +1,54 @@
+<%= form_with model: courier, url: (courier.persisted? ? flotila_path(courier) : flotila_index_path),
+              local: true do |f| %>
+
+  <% if courier.errors.any? %>
+    <div class="card" style="background: var(--psi-red-soft); margin-bottom: 16px;">
+      <strong>Chyby:</strong>
+      <ul style="padding-left: 18px; margin: 8px 0 0 0;">
+        <% courier.errors.full_messages.each do |msg| %>
+          <li style="list-style: disc;"><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :meno, "Meno *" %>
+    <%= f.text_field :meno, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :kurier_id, "ID kuriéra" %>
+    <%= f.text_field :kurier_id, class: "form-control", placeholder: "K-1234 (auto-generované ak prázdne)" %>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div class="form-group">
+      <%= f.label :typ_vozidla, "Typ vozidla" %>
+      <%= f.select :typ_vozidla, Courier::TYPY.map { |t| [t.capitalize, t] }, {}, class: "form-control" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :spz, "ŠPZ" %>
+      <%= f.text_field :spz, class: "form-control" %>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div class="form-group">
+      <%= f.label :max_balikov, "Max. balíkov" %>
+      <%= f.number_field :max_balikov, min: 1, class: "form-control" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :stav, "Stav" %>
+      <%= f.select :stav, Courier::STAVY.map { |s| [Courier.new(stav: s).stav_label, s] }, {}, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :lokalita, "Aktuálna poloha" %>
+    <%= f.text_field :lokalita, class: "form-control", placeholder: "napr. Bratislava — Staré Mesto" %>
+  </div>
+
+  <%= f.submit (courier.persisted? ? "Uložiť zmeny" : "Pridať kuriéra"),
+              class: "btn btn--primary btn--lg btn--block" %>
+<% end %>

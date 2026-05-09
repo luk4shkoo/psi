@@ -1,0 +1,23 @@
+<% content_for :title, "Služby · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Čo robíme</div>
+  <h1 class="hero-title">Naše<br>služby.</h1>
+
+  <div class="grid grid--3" style="margin-top: 32px;">
+    <% [
+      { ikona: "🚚", nazov: "Riadenie flotily",   popis: "Komplexný prehľad o všetkých vozidlách, kuriéroch a kapacite v reálnom čase." },
+      { ikona: "📦", nazov: "Plánovanie rozvozov", popis: "AI-optimalizované trasy, ktoré ušetria až 12% nákladov na palivo." },
+      { ikona: "📊", nazov: "Výkonnostná analytika", popis: "Bonusy, hodnotenia a rebríčky kuriérov mesiaca pre motiváciu tímu." },
+      { ikona: "🛰", nazov: "Live tracking",       popis: "Sledovanie zásielok v reálnom čase pre dispečerov aj zákazníkov." },
+      { ikona: "⚡", nazov: "Express doručenie",   popis: "Akútne termíny do 2 hodín s prioritným spracovaním." },
+      { ikona: "🛟", nazov: "24/7 podpora",       popis: "Tím, ktorý vám zdvihne, keď to potrebujete najviac." }
+    ].each do |s| %>
+      <div class="card">
+        <div style="font-size: 40px; margin-bottom: 12px;"><%= s[:ikona] %></div>
+        <h3 style="margin: 0 0 8px 0; font-size: 18px; font-weight: 800; text-transform: uppercase;"><%= s[:nazov] %></h3>
+        <p style="margin: 0; color: var(--psi-text-mid); font-size: 14px;"><%= s[:popis] %></p>
+      </div>
+    <% end %>
+  </div>
+</div>

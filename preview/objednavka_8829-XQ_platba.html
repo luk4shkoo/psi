@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platba a potvrdenie · PSI</title>
+  <link rel="stylesheet" href="stylesheets/application.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="psi-header">
+    <div class="psi-header__inner">
+      <a href="prehlad.html" class="psi-logo">
+        <span class="psi-logo__mark">▦</span>
+        <span class="psi-logo__text">
+          <strong>PSI</strong>
+          <span class="psi-logo__sub">Logistický Dispečing</span>
+        </span>
+      </a>
+      <nav class="psi-nav" aria-label="Hlavné menu">
+        <a href="prehlad.html" class="psi-nav__link">Prehľad</a>
+<a href="planovanie.html" class="psi-nav__link">Plánovanie</a>
+<a href="flotila.html" class="psi-nav__link">Flotila</a>
+<a href="vykon.html" class="psi-nav__link">Výkon</a>
+<a href="objednavky.html" class="psi-nav__link psi-nav__link--active">Objednávky</a>
+<a href="o-nas.html" class="psi-nav__link">O nás</a>
+<a href="sluzby.html" class="psi-nav__link">Služby</a>
+<a href="kontakt.html" class="psi-nav__link">Kontakt</a>
+      </nav>
+      <div class="psi-header__actions">
+        <a href="objednavky_pristup.html" class="btn btn--ghost btn--sm">Prístup k objednávke</a>
+        <a href="#" class="btn btn--primary btn--sm">Prihlásiť sa</a>
+        <button class="psi-burger" aria-label="Otvoriť menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="psi-main">
+    <div class="container container--narrow">
+  <div class="eyebrow">Platba a potvrdenie</div>
+  <h1 class="hero-title">Skontrolujte<br>a zaplaťte.</h1>
+
+  <p style="color: var(--psi-text-mid); margin-bottom: 32px;">Objednávka #8829-XQ je pripravená na vyrovnanie. Po potvrdení dostanete e-mailové potvrdenie.</p>
+
+  <div class="card" style="margin-bottom: 16px;">
+    <h3 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; text-transform: uppercase;">Súhrn</h3>
+    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--psi-border);">
+      <span class="label">Cena tovaru</span><strong>248,00 EUR</strong>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--psi-border);">
+      <span class="label">Doprava</span><strong>12,50 EUR</strong>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 14px 0 4px 0;">
+      <span style="font-weight: 800; text-transform: uppercase;">Spolu</span>
+      <strong style="font-size: 26px; color: var(--psi-red);">260,50 EUR</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <h3 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; text-transform: uppercase;">Spôsob platby</h3>
+    <label style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--psi-red); border-radius: 4px; margin-bottom: 8px; cursor: pointer;">
+      <input type="radio" name="payment" checked>
+      <span style="font-size: 22px;">💳</span>
+      <div style="flex: 1;"><div style="font-weight: 700;">Karta</div><div style="font-size: 12px; color: var(--psi-text-soft);">Visa, Mastercard</div></div>
+    </label>
+    <label style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--psi-border); border-radius: 4px; margin-bottom: 8px; cursor: pointer;">
+      <input type="radio" name="payment">
+      <span style="font-size: 22px;">🏦</span>
+      <div style="flex: 1;"><div style="font-weight: 700;">Bankový prevod</div><div style="font-size: 12px; color: var(--psi-text-soft);">Príkaz na úhradu</div></div>
+    </label>
+    <label style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--psi-border); border-radius: 4px; cursor: pointer;">
+      <input type="radio" name="payment">
+      <span style="font-size: 22px;">📱</span>
+      <div style="flex: 1;"><div style="font-weight: 700;">Apple Pay / Google Pay</div><div style="font-size: 12px; color: var(--psi-text-soft);">Rýchla platba</div></div>
+    </label>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <a href="#" class="btn btn--primary btn--lg btn--block">Zaplatiť 260,50 EUR</a>
+    <a href="objednavka_8829-XQ.html" class="btn btn--ghost btn--block">← Späť na detail</a>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="psi-footer">
+    <div class="psi-footer__inner">
+      <div class="psi-footer__col">
+        <strong>PSI Logistický Dispečing</strong>
+        <p>Systém v4.2 — riadenie kuriérov, flotily a objednávok v reálnom čase.</p>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Produkt</h4>
+        <ul>
+          <li><a href="prehlad.html">Prehľad</a></li>
+          <li><a href="planovanie.html">Plánovanie</a></li>
+          <li><a href="flotila.html">Flotila</a></li>
+          <li><a href="vykon.html">Výkon</a></li>
+        </ul>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Spoločnosť</h4>
+        <ul>
+          <li><a href="o-nas.html">O nás</a></li>
+          <li><a href="sluzby.html">Služby</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li>info@psi-dispecing.sk</li>
+          <li>+421 900 000 000</li>
+          <li>Bratislava, Slovensko</li>
+        </ul>
+      </div>
+    </div>
+    <div class="psi-footer__bottom">© 2026 PSI Logistický Dispečing — všetky práva vyhradené.</div>
+  </footer>
+</body>
+</html>

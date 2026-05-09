@@ -1,0 +1,118 @@
+<% content_for :title, "Detail objednávky #{@objednavka.order_id} · PSI" %>
+
+<div class="container container--narrow">
+  <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+    <div class="label">Objednávka #<%= @objednavka.order_id %></div>
+    <span class="<%= @objednavka.stav_badge_class %>"><%= @objednavka.stav_label %></span>
+  </div>
+  <h1 class="hero-title hero-title--red"><%= @objednavka.stav_label %>.</h1>
+
+  <% case @objednavka.stav
+     when "na_ceste"   then progres = 60
+     when "priradene"  then progres = 25
+     when "dorucene"   then progres = 100
+     when "problem"    then progres = 50
+     else progres = 0
+     end %>
+  <div class="tracker"><div class="tracker__fill" style="width: <%= progres %>%"></div></div>
+
+  <% if @objednavka.polozky.present? %>
+    <div class="card" style="margin-top: 32px;">
+      <div class="label" style="margin-bottom: 14px;">📦 Položky</div>
+      <% @objednavka.polozky.split(";").each do |p| %>
+        <div style="padding: 8px 0; border-bottom: 1px solid var(--psi-border);">
+          <strong><%= p.strip %></strong>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="card" style="margin-top: 16px;">
+    <div class="label">Miesto doručenia</div>
+    <div style="font-size: 22px; font-weight: 800; margin-top: 4px;"><%= @objednavka.miesto_dorucenia %></div>
+    <% if @objednavka.miesto_vyzdvihnutia.present? %>
+      <div style="margin-top: 8px;">
+        <div class="label">Vyzdvihnutie</div>
+        <div style="color: var(--psi-text-mid);"><%= @objednavka.miesto_vyzdvihnutia %></div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @objednavka.planovany_datum %>
+    <div class="card" style="margin-top: 16px;">
+      <div class="label">Plánované doručenie</div>
+      <div style="font-size: 22px; font-weight: 800; margin-top: 4px;"><%= I18n.l(@objednavka.planovany_datum.to_date, format: :long) %></div>
+      <div style="color: var(--psi-text-mid);"><%= @objednavka.casove_okno %></div>
+    </div>
+  <% end %>
+
+  <% if @objednavka.specialne_pokyny.present? %>
+    <div class="card" style="margin-top: 16px; background: var(--psi-bg-light);">
+      <div class="label">Špeciálne pokyny</div>
+      <div style="margin-top: 8px;"><%= @objednavka.specialne_pokyny %></div>
+    </div>
+  <% end %>
+
+  <!-- Priradenie kuriéra -->
+  <div class="card card--red" style="margin-top: 24px;">
+    <div class="label">Priradenie kuriéra</div>
+    <% if @objednavka.courier %>
+      <h3 style="margin: 8px 0 4px 0; font-size: 22px; font-weight: 800;">🚚 <%= @objednavka.courier.meno %></h3>
+      <div style="opacity: 0.85; font-size: 14px;">ID <%= @objednavka.courier.kurier_id %> · <%= @objednavka.courier.spz %></div>
+      <div style="opacity: 0.85; font-size: 14px; margin-top: 4px;">📍 <%= @objednavka.courier.lokalita %></div>
+      <%= button_to "Odobrať kuriéra", odobratie_kuriera_objednavka_path(@objednavka), method: :patch,
+                   class: "btn btn--block",
+                   style: "background: white; color: var(--psi-red); margin-top: 16px;" %>
+    <% else %>
+      <h3 style="margin: 8px 0 16px 0; font-size: 18px; font-weight: 800;">Žiadny kuriér priradený</h3>
+      <%= form_with url: priradit_kuriera_objednavka_path(@objednavka), method: :patch, local: true,
+                    style: "display: flex; gap: 8px; flex-wrap: wrap;" do %>
+        <select name="courier_id" class="form-control" style="flex: 1; min-width: 200px;" required>
+          <option value="">— Vyberte kuriéra —</option>
+          <% @volni_kurieri.each do |k| %>
+            <option value="<%= k.id %>"><%= k.meno %> (<%= k.aktualne_balikov %>/<%= k.max_balikov %>)</option>
+          <% end %>
+        </select>
+        <button type="submit" class="btn" style="background: white; color: var(--psi-red);">Priradiť</button>
+      <% end %>
+    <% end %>
+  </div>
+
+  <!-- Mapa -->
+  <% if @objednavka.courier %>
+    <div class="card" style="margin-top: 24px; padding: 0; overflow: hidden;">
+      <div class="map">
+        <div style="position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.95); padding: 8px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">
+          Live tracking · <%= @objednavka.courier.meno %>
+        </div>
+        <div class="map__pin"></div>
+      </div>
+      <div style="padding: 20px;">
+        <div class="label">Aktuálna poloha kuriéra</div>
+        <div style="font-size: 22px; font-weight: 800; color: var(--psi-red); margin-top: 4px;">
+          <%= @objednavka.courier.lokalita %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Akcie -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px;">
+    <%= link_to "Upraviť údaje", edit_objednavka_path(@objednavka), class: "btn btn--dark btn--block" %>
+    <% if @objednavka.stav != "dorucene" %>
+      <%= button_to "Označiť ako doručené", oznacit_dorucene_objednavka_path(@objednavka), method: :patch,
+                   class: "btn btn--primary btn--block" %>
+    <% else %>
+      <%= link_to "✓ Doručené", "#", class: "btn btn--ghost btn--block", style: "color: var(--psi-success);" %>
+    <% end %>
+  </div>
+
+  <%= button_to "Vymazať objednávku", objednavka_path(@objednavka), method: :delete,
+               data: { turbo_confirm: "Naozaj vymazať objednávku #{@objednavka.order_id}?" },
+               class: "btn btn--ghost btn--block",
+               style: "margin-top: 8px; color: var(--psi-red);" %>
+
+  <div style="margin-top: 16px;">
+    <%= link_to "← Späť na zoznam", objednavky_path, class: "btn btn--ghost btn--sm" %>
+  </div>
+</div>

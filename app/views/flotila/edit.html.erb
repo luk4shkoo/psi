@@ -1,0 +1,17 @@
+<% content_for :title, "Upraviť kuriéra · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Údaje kuriéra</div>
+  <h1 class="hero-title">Upraviť<br>kuriéra.</h1>
+  <p style="color: var(--psi-text-mid); margin-bottom: 24px;">Kuriér <strong><%= @courier.meno %></strong> · ID <%= @courier.kurier_id %></p>
+
+  <%= render "form", courier: @courier %>
+
+  <div style="margin-top: 16px; display: flex; gap: 8px;">
+    <%= link_to "← Späť na flotilu", flotila_index_path, class: "btn btn--ghost btn--sm" %>
+    <%= button_to "Vymazať kuriéra", flotila_path(@courier), method: :delete,
+                 data: { turbo_confirm: "Naozaj vymazať kuriéra #{@courier.meno}? Jeho objednávky sa stanú nepridelenými." },
+                 class: "btn btn--ghost btn--sm",
+                 style: "color: var(--psi-red);" %>
+  </div>
+</div>

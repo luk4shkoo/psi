@@ -1,0 +1,34 @@
+<% content_for :title, "Sledovanie zásielky · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Sledovanie zásielky</div>
+  <h1 class="hero-title hero-title--red">Prístup k<br>objednávke.</h1>
+
+  <p style="color: var(--psi-text-mid); margin-bottom: 32px;">
+    Zadajte ID svojej objednávky a heslo, ktoré ste obdržali v potvrdzovacom e-maile.
+    Po prihlásení uvidíte stav, polohu kuriéra a budete môcť aktualizovať údaje doručenia.
+  </p>
+
+  <%= form_with url: sledovanie_path, method: :post, local: true do %>
+    <div class="form-group">
+      <label>ID objednávky</label>
+      <%= text_field_tag :order_id, @order_id, class: "form-control", placeholder: "ORD-XXXX-XX", required: true, autofocus: true %>
+    </div>
+
+    <div class="form-group">
+      <label>Heslo</label>
+      <%= password_field_tag :password, nil, class: "form-control", placeholder: "••••••••", required: true %>
+    </div>
+
+    <%= submit_tag "Pristúpiť k objednávke →", class: "btn btn--primary btn--lg btn--block" %>
+  <% end %>
+
+  <div class="card" style="background: var(--psi-bg-light); margin-top: 24px; font-size: 13px;">
+    <strong>Demo prístup:</strong>
+    <ul style="padding-left: 18px; margin: 8px 0 0 0; color: var(--psi-text-mid);">
+      <li style="list-style: disc;">ORD-8829-XQ &nbsp;/&nbsp; tajne123</li>
+      <li style="list-style: disc;">ORD-9921-X &nbsp;/&nbsp; balik456</li>
+      <li style="list-style: disc;">ORD-7721-B &nbsp;/&nbsp; rychlo789</li>
+    </ul>
+  </div>
+</div>

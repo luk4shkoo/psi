@@ -1,0 +1,47 @@
+<% content_for :title, "Platba a potvrdenie · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Platba a potvrdenie</div>
+  <h1 class="hero-title">Skontrolujte<br>a zaplaťte.</h1>
+
+  <p style="color: var(--psi-text-mid); margin-bottom: 32px;">
+    Objednávka #<%= @objednavka[:id] %> je pripravená na vyrovnanie. Po potvrdení dostanete e-mailové potvrdenie.
+  </p>
+
+  <div class="card" style="margin-bottom: 16px;">
+    <h3 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; text-transform: uppercase;">Suhrn</h3>
+    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--psi-border);">
+      <span class="label">Cena tovaru</span>
+      <strong><%= @objednavka[:cena] %> <%= @objednavka[:mena] %></strong>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--psi-border);">
+      <span class="label">Doprava</span>
+      <strong><%= @objednavka[:doprava] %> <%= @objednavka[:mena] %></strong>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 14px 0 4px 0;">
+      <span style="font-weight: 800; text-transform: uppercase;">Spolu</span>
+      <strong style="font-size: 26px; color: var(--psi-red);"><%= @objednavka[:spolu] %> <%= @objednavka[:mena] %></strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <h3 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; text-transform: uppercase;">Spôsob platby</h3>
+    <% [["💳", "Karta", "Visa, Mastercard"],
+        ["🏦", "Bankový prevod", "Príkaz na úhradu"],
+        ["📱", "Apple Pay / Google Pay", "Rýchla platba"]].each_with_index do |(icon, name, desc), i| %>
+      <label style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid <%= i == 0 ? 'var(--psi-red)' : 'var(--psi-border)' %>; border-radius: 4px; margin-bottom: 8px; cursor: pointer;">
+        <input type="radio" name="payment" <%= 'checked' if i == 0 %>>
+        <span style="font-size: 22px;"><%= icon %></span>
+        <div style="flex: 1;">
+          <div style="font-weight: 700;"><%= name %></div>
+          <div style="font-size: 12px; color: var(--psi-text-soft);"><%= desc %></div>
+        </div>
+      </label>
+    <% end %>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <%= link_to "Zaplatiť #{@objednavka[:spolu]} #{@objednavka[:mena]}", "#", class: "btn btn--primary btn--lg btn--block" %>
+    <%= link_to "← Späť na detail",  objednavka_path(@objednavka[:id]),  class: "btn btn--ghost btn--block" %>
+  </div>
+</div>

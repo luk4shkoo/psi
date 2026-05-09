@@ -1,0 +1,143 @@
+<% content_for :title, "Výkonnosť kuriérov · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Efektivita a finančné vyhodnotenie · Scenár 3</div>
+  <h1 class="hero-title">Analýza<br>výkonu.</h1>
+
+  <%# Včasnosť vs oneskorenie %>
+  <div class="card" style="margin-bottom: 24px;">
+    <h3 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800;">Včasnosť vs. Oneskorenie</h3>
+    <div style="font-size: 13px; color: var(--psi-text-mid); margin-bottom: 16px;">
+      Kumulatívny prehľad doručení za aktuálny mesiac.
+    </div>
+    <div style="display: flex; gap: 24px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px;">
+      <span>■ Včas (<%= @vcasnost[:vcas_pct] %>%)</span>
+      <span style="color: var(--psi-text-soft);">▢ Oneskorenie (<%= @vcasnost[:oneskorenie_pct] %>%)</span>
+    </div>
+    <svg viewBox="0 0 600 200" style="width: 100%; height: 200px;">
+      <polyline fill="none" stroke="var(--psi-text-soft)" stroke-width="2" stroke-dasharray="4 4"
+        points="0,140 80,135 160,138 240,130 320,128 400,125 480,120 560,115 600,110" />
+      <polyline fill="none" stroke="var(--psi-black)" stroke-width="3"
+        points="0,150 80,140 160,130 240,90 320,100 400,70 480,60 560,40 600,30" />
+    </svg>
+    <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--psi-text-soft); margin-top: 8px;">
+      <span>01.</span><span>08.</span><span>15.</span><span>22.</span><span>31.</span>
+    </div>
+  </div>
+
+  <%# Celkové odmeny (Scenár 3 — finančné odmeny) %>
+  <div class="card card--red" style="margin-bottom: 32px;">
+    <div style="font-size: 24px;">💰</div>
+    <h3 style="margin: 12px 0 4px 0; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
+      Celkové odmeny
+    </h3>
+    <div class="label" style="color: rgba(255,255,255,0.85); margin-bottom: 8px;"><%= @celkove_odmeny[:mesiac] %></div>
+    <div style="font-size: 56px; font-weight: 900; line-height: 1;"><%= @celkove_odmeny[:suma_eur] %> €</div>
+    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <div class="label" style="color: rgba(255,255,255,0.85);">Priemerný bonus</div>
+      <div style="font-size: 18px; font-weight: 800; margin-top: 4px;"><%= @celkove_odmeny[:priemerny_bonus] %></div>
+    </div>
+  </div>
+
+  <%# Algoritmický výpočet bonusu (Scenár 3) %>
+  <div class="card" style="margin-bottom: 32px; border-left: 4px solid var(--psi-red);">
+    <h3 style="margin: 0 0 16px 0; font-size: 18px; font-weight: 800; text-transform: uppercase; color: var(--psi-red);">
+      Sekcia: Odmeny
+    </h3>
+    <div class="label" style="margin-bottom: 12px;">Algoritmus výpočtu bonusu</div>
+    <div style="display: grid; gap: 10px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--psi-bg); border-radius: var(--r-sm);">
+        <div>
+          <div style="font-weight: 700; font-size: 13px;">⏱ Včasnosť (základ)</div>
+          <div style="font-size: 12px; color: var(--psi-text-soft);">Doručenie 100%: +100€ fx · Doručenie 95–98%: +50€ fx</div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--psi-bg); border-radius: var(--r-sm);">
+        <div>
+          <div style="font-weight: 700; font-size: 13px;">🗺 Terénny koeficient</div>
+          <div style="font-size: 12px; color: var(--psi-text-soft);">Región A (horský): +0.25€ / balík · Región A (kopce): +0.15€ / balík</div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--psi-bg); border-radius: var(--r-sm);">
+        <div>
+          <div style="font-weight: 700; font-size: 13px;">⭐ Kvalita servisu</div>
+          <div style="font-size: 12px; color: var(--psi-text-soft);">Hodnotenie 5.0: +10% k bonusu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Karty kuriérov (Scenár 3) %>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+    <h2 class="section-title" style="margin: 0;">Karty kuriérov</h2>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <span class="label">Zoradiť:</span>
+      <span class="tab tab--active">Skóre</span>
+      <%= link_to "Generovať reporty", generovat_reporty_index_path, method: :post,
+            class: "btn btn--ghost btn--sm",
+            data: { turbo_method: :post } %>
+    </div>
+  </div>
+
+  <div class="grid grid--3" style="margin-bottom: 32px;">
+    <% @karty_kurierov.each do |k| %>
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px;">
+          <div style="width: 44px; height: 44px; background: var(--psi-red); border-radius: 4px;
+                      display: grid; place-items: center; font-weight: 800; color: white; font-size: 13px;">
+            <%= k[:iniciale] %>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-weight: 800; text-transform: uppercase; font-size: 14px;"><%= k[:meno] %></div>
+            <div class="courier__id">ID: <%= k[:id] %></div>
+          </div>
+          <div style="text-align: right;">
+            <div class="label">Bonus</div>
+            <div style="font-weight: 800; color: var(--psi-red); font-size: 16px;"><%= k[:bonus] %></div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--psi-border); font-size: 13px;">
+          <span class="label">Doručené včas</span>
+          <strong><%= k[:dorucene] %></strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--psi-border); font-size: 13px;">
+          <span class="label">Náročnosť terénu</span>
+          <span class="badge badge--label"><%= k[:teren] %></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--psi-border); font-size: 13px;">
+          <span class="label">Hodnotenie</span>
+          <span style="color: var(--psi-warn); letter-spacing: 2px;"><%= hviezdy(k[:hodnotenie]) %></span>
+        </div>
+
+        <%= link_to "Detailný report", reporty_index_path, class: "btn btn--primary btn--block", style: "margin-top: 14px;" %>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Rebríček kuriérov mesiaca %>
+  <div class="card" style="border-left: 4px solid var(--psi-red); margin-bottom: 32px;">
+    <h3 style="margin: 0 0 16px 0; font-size: 22px; font-weight: 800; text-transform: uppercase;">
+      Rebríček kuriérov mesiaca
+    </h3>
+    <% @rebricek.each do |r| %>
+      <div class="rank-row">
+        <div class="rank-row__no"><%= r[:poradie] %></div>
+        <div class="rank-row__avatar"><%= r[:iniciale] %></div>
+        <div>
+          <div class="rank-row__name"><%= r[:meno] %></div>
+          <div class="rank-row__meta"><%= r[:skore] %> skóre · <%= r[:dorucenia] %> doručení</div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 24px;">
+    <%= link_to "Reporty a export →", reporty_index_path, class: "btn btn--ghost" %>
+    <%= link_to "Notifikácie →",      notifikacie_path, class: "btn btn--ghost" %>
+  </div>
+
+  <p style="text-align: center; font-size: 11px; color: var(--psi-text-soft); text-transform: uppercase; letter-spacing: 0.1em;">
+    © <%= Time.current.year %> Logistický Dispečing systém v4.2 — dáta aktualizované pred 5 minútami
+  </p>
+</div>

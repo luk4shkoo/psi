@@ -1,0 +1,131 @@
+<% content_for :title, "Plánovanie rozvozov · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Front-end · Scenár 3</div>
+  <h1 class="hero-title hero-title--red">Nepridelené.</h1>
+  <div style="display:flex; align-items:center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;">
+    <span class="badge badge--solid-red"><%= @nepridelene.size %> aktívnych</span>
+    <span style="color: var(--psi-text-soft); font-size: 13px;">Priraďte kuriéra k objednávke</span>
+    <div style="margin-left: auto; display: flex; gap: 8px;">
+      <%= link_to "Flotila", flotila_index_path, class: "btn btn--ghost btn--sm" %>
+      <%= link_to "+ Nová objednávka", new_objednavka_path, class: "btn btn--dark btn--sm" %>
+    </div>
+  </div>
+
+  <%# Scenár 3: Štatistiky plánovania %>
+  <div class="grid grid--3" style="margin-bottom: 24px;">
+    <div class="stat">
+      <div><div class="stat__icon">📦</div><div class="stat__label">Nepridelených</div></div>
+      <div class="stat__value"><%= @stats[:nepridelene_count] %></div>
+    </div>
+    <div class="stat stat--dark">
+      <div><div class="stat__icon">🚚</div><div class="stat__label">Aktívnych kuriérov</div></div>
+      <div class="stat__value"><%= @stats[:aktivnych_kurierov] %></div>
+    </div>
+    <div class="stat">
+      <div><div class="stat__icon">📊</div><div class="stat__label">Kapacita</div></div>
+      <div class="stat__value"><%= @stats[:kapacita_pct] %>%</div>
+    </div>
+  </div>
+
+  <div class="grid grid--sidebar">
+    <div>
+      <% if @nepridelene.empty? %>
+        <div class="card" style="text-align: center; padding: 48px 24px;">
+          <p style="color: var(--psi-text-mid);">🎉 Všetky objednávky sú priradené!</p>
+          <%= link_to "Vytvoriť novú objednávku", new_objednavka_path, class: "btn btn--primary", style: "margin-top: 12px;" %>
+        </div>
+      <% else %>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <% @nepridelene.each do |ord| %>
+            <div class="card card--bordered-left">
+              <div style="display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                <div>
+                  <div class="order__id">#<%= ord.order_id %></div>
+                  <% if ord.priorita.present? %>
+                    <span class="badge badge--solid-red" style="margin-top: 4px; display: inline-flex;"><%= ord.priorita %></span>
+                  <% end %>
+                </div>
+                <span class="badge badge--label">Veľkosť: <%= ord.velkost %></span>
+              </div>
+
+              <div class="order__row">📍 <%= ord.miesto_dorucenia %></div>
+              <% if ord.miesto_vyzdvihnutia.present? %>
+                <div class="order__row" style="color: var(--psi-text-soft);">📦 <%= ord.miesto_vyzdvihnutia %></div>
+              <% end %>
+              <% if ord.planovany_datum %>
+                <div class="order__row">📅 <%= I18n.l(ord.planovany_datum.to_date, format: :long) %> · <%= ord.casove_okno %></div>
+              <% end %>
+              <% if ord.vaha_kg %>
+                <div class="order__row" style="color: var(--psi-text-soft);">⚖️ <%= ord.vaha_kg %> kg · <%= ord.velkost %></div>
+              <% end %>
+
+              <%# Scenár 3: Priradiť kuriéra %>
+              <%= form_with url: priradit_kuriera_objednavka_path(ord), method: :patch, local: true,
+                            style: "display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;" do %>
+                <select name="courier_id" class="form-control" style="flex: 1; min-width: 200px;" required>
+                  <option value="">— Vyberte kuriéra —</option>
+                  <% @volni_kurieri.each do |k| %>
+                    <option value="<%= k.id %>">
+                      <%= k.vozidlo_icon %> <%= k.meno %>
+                      (<%= k.aktualne_balikov %>/<%= k.max_balikov %> · <%= k.stav_label %>)
+                    </option>
+                  <% end %>
+                </select>
+                <button type="submit" class="btn btn--primary">Priradiť kuriérovi</button>
+              <% end %>
+
+              <div style="display: flex; gap: 8px; margin-top: 8px;">
+                <%= link_to "Detail",  objednavka_path(ord),      class: "btn btn--ghost btn--sm" %>
+                <%= link_to "Upraviť", edit_objednavka_path(ord), class: "btn btn--ghost btn--sm" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if @volni_kurieri.empty? %>
+        <div class="card" style="margin-top: 24px; background: #fff8e1; border-left: 3px solid var(--psi-warn);">
+          <p style="color: var(--psi-text-mid); margin: 0;">
+            ⚠ Žiadni voľní kuriéri.
+            <%= link_to "Pridajte kuriéra", new_flotila_path, style: "color: var(--psi-red); font-weight: 700;" %>
+            alebo
+            <%= link_to "uvoľnite niektorého z flotily", flotila_index_path, style: "color: var(--psi-red); font-weight: 700;" %>.
+          </p>
+        </div>
+      <% end %>
+    </div>
+
+    <%# ── Optimalizácia trasy (Scenár 3) ──────────────────────────────── %>
+    <aside>
+      <div class="card" style="position: sticky; top: 88px;">
+        <div class="label" style="margin-bottom: 12px;">Optimalizácia trasy</div>
+        <div style="background: var(--psi-bg); padding: 14px; border-radius: var(--r-md); margin-bottom: 16px;">
+          <div style="font-size: 12px; color: var(--psi-text-soft); margin-bottom: 6px;">🟢 Sklad: <%= @optimalizacia[:sklad] %></div>
+          <div style="font-size: 12px; color: var(--psi-text-soft);">🎯 Cieľ: <%= @optimalizacia[:ciel] %></div>
+          <hr style="margin: 10px 0; border-color: var(--psi-border);">
+          <div style="font-size: 13px;">
+            Vzdialenosť: <strong><%= @optimalizacia[:vzdialenost] %></strong>
+            &nbsp;·&nbsp; Ušetrené: <strong><%= @optimalizacia[:usetrenych] %></strong>
+          </div>
+        </div>
+        <div style="font-size: 11px; color: var(--psi-text-soft); text-align: center; padding: 8px;">
+          ✨ Trasa plne optimalizovaná systémom AI
+        </div>
+
+        <hr style="margin: 16px 0; border-color: var(--psi-border);">
+
+        <div class="label" style="margin-bottom: 8px;">Kuriéri — prehľad kapacity</div>
+        <% @vsetky_kurieri.each do |k| %>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--psi-border); font-size: 13px;">
+            <span><%= k.vozidlo_icon %> <%= k.meno %></span>
+            <span style="font-size: 11px; color: var(--psi-text-soft);">
+              <%= k.aktualne_balikov %>/<%= k.max_balikov %>
+              <span class="<%= stav_class(k.stav.to_sym) %>" style="margin-left: 4px;"><%= k.stav_label %></span>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prehľad dispečera · PSI</title>
+  <link rel="stylesheet" href="stylesheets/application.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="psi-header">
+    <div class="psi-header__inner">
+      <a href="prehlad.html" class="psi-logo">
+        <span class="psi-logo__mark">▦</span>
+        <span class="psi-logo__text">
+          <strong>PSI</strong>
+          <span class="psi-logo__sub">Logistický Dispečing</span>
+        </span>
+      </a>
+      <nav class="psi-nav" aria-label="Hlavné menu">
+        <a href="prehlad.html" class="psi-nav__link psi-nav__link--active">Prehľad</a>
+<a href="planovanie.html" class="psi-nav__link">Plánovanie</a>
+<a href="flotila.html" class="psi-nav__link">Flotila</a>
+<a href="vykon.html" class="psi-nav__link">Výkon</a>
+<a href="objednavky.html" class="psi-nav__link">Objednávky</a>
+<a href="o-nas.html" class="psi-nav__link">O nás</a>
+<a href="sluzby.html" class="psi-nav__link">Služby</a>
+<a href="kontakt.html" class="psi-nav__link">Kontakt</a>
+      </nav>
+      <div class="psi-header__actions">
+        <a href="objednavky_pristup.html" class="btn btn--ghost btn--sm">Prístup k objednávke</a>
+        <a href="#" class="btn btn--primary btn--sm">Prihlásiť sa</a>
+        <button class="psi-burger" aria-label="Otvoriť menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="psi-main">
+    <div class="container">
+  <div class="eyebrow">Denný operatívny stav</div>
+  <h1 class="hero-title">Stav<br>systému.</h1>
+  <p style="max-width: 540px; color: var(--psi-text-mid); margin-bottom: 32px;">
+    Aktualizovaný prehľad o 5 minútach. Systém ladí v optimálnom režime.
+  </p>
+
+  <div class="grid grid--3" style="margin-bottom: 32px;">
+    <div class="stat stat--dark">
+      <div><div class="stat__icon">📦</div><div class="stat__label">Nedoručených</div></div>
+      <div class="stat__value">45</div>
+    </div>
+    <div class="stat">
+      <div><div class="stat__icon">🚚</div><div class="stat__label">Aktívnych kuriérov</div></div>
+      <div class="stat__value">12</div>
+    </div>
+    <div class="stat stat--dark">
+      <div><div class="stat__icon">🔧</div><div class="stat__label">Vozidlá v servise</div></div>
+      <div class="stat__value">3</div>
+    </div>
+  </div>
+
+  <div class="card capacity-card" style="margin-bottom: 32px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <div class="label">Kapacita</div>
+      <div style="font-size: 28px; font-weight: 900; color: var(--psi-red);">85%</div>
+    </div>
+    <div class="bars"><div class="bar" style="height: 40%"></div><div class="bar" style="height: 55%"></div><div class="bar" style="height: 35%"></div><div class="bar" style="height: 70%"></div><div class="bar" style="height: 50%"></div><div class="bar" style="height: 65%"></div><div class="bar" style="height: 80%"></div><div class="bar" style="height: 85%"></div></div>
+  </div>
+
+  <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h2 class="section-title" style="margin:0;">Akútne termíny</h2>
+    <span class="badge badge--solid-red">Priorita</span>
+  </div>
+  <div class="grid grid--3" style="margin-bottom: 32px;"><div class="order">
+        <div class="order__head">
+          <div>
+            <div class="label" style="margin-bottom: 6px;">01 Zásielka #8842-X</div>
+            <div class="order__id">Express do 14:00</div>
+            <div class="order__meta" style="margin-top: 6px;">Bratislava, Staré Mesto</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+          <div>
+            <div class="label">Deadline</div>
+            <div class="order__time">12:45</div>
+          </div>
+          <a href="planovanie.html" class="btn btn--primary btn--sm">Priradiť</a>
+        </div>
+      </div><div class="order">
+        <div class="order__head">
+          <div>
+            <div class="label" style="margin-bottom: 6px;">02 Zásielka #9012-A</div>
+            <div class="order__id">Krehký tovar</div>
+            <div class="order__meta" style="margin-top: 6px;">Trnava, Logistický park</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+          <div>
+            <div class="label">Deadline</div>
+            <div class="order__time">15:00</div>
+          </div>
+          <a href="planovanie.html" class="btn btn--primary btn--sm">Priradiť</a>
+        </div>
+      </div><div class="order">
+        <div class="order__head">
+          <div>
+            <div class="label" style="margin-bottom: 6px;">03 Zásielka #7721-B</div>
+            <div class="order__id">Štandard</div>
+            <div class="order__meta" style="margin-top: 6px;">Nitra, Chrenová</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+          <div>
+            <div class="label">Deadline</div>
+            <div class="order__time">16:30</div>
+          </div>
+          <a href="planovanie.html" class="btn btn--primary btn--sm">Priradiť</a>
+        </div>
+      </div></div>
+
+  <h2 class="section-title">Aktuálna pozícia</h2>
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="map">
+      <div style="position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.95); padding: 8px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Live tracking active</div>
+      <div class="map__pin"></div>
+    </div>
+    <div style="padding: 20px;">
+      <div class="label">Kuriér Peter M. · vozidlo 4×4</div>
+      <p style="margin: 8px 0 16px 0; color: var(--psi-text-mid); font-size: 14px;">Smer Bratislava IV — optimalizovaná trasa cez križovatku.</p>
+      <a href="planovanie.html" class="btn btn--dark btn--sm">Optimalizovať trasu</a>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="psi-footer">
+    <div class="psi-footer__inner">
+      <div class="psi-footer__col">
+        <strong>PSI Logistický Dispečing</strong>
+        <p>Systém v4.2 — riadenie kuriérov, flotily a objednávok v reálnom čase.</p>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Produkt</h4>
+        <ul>
+          <li><a href="prehlad.html">Prehľad</a></li>
+          <li><a href="planovanie.html">Plánovanie</a></li>
+          <li><a href="flotila.html">Flotila</a></li>
+          <li><a href="vykon.html">Výkon</a></li>
+        </ul>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Spoločnosť</h4>
+        <ul>
+          <li><a href="o-nas.html">O nás</a></li>
+          <li><a href="sluzby.html">Služby</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li>info@psi-dispecing.sk</li>
+          <li>+421 900 000 000</li>
+          <li>Bratislava, Slovensko</li>
+        </ul>
+      </div>
+    </div>
+    <div class="psi-footer__bottom">© 2026 PSI Logistický Dispečing — všetky práva vyhradené.</div>
+  </footer>
+</body>
+</html>

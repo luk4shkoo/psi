@@ -1,0 +1,70 @@
+<% content_for :title, "Reporty výkonu · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Efektivita a financie</div>
+  <h1 class="hero-title hero-title--red">Analýza<br>výkonu.</h1>
+
+  <%# Generovanie reportov %>
+  <div class="card" style="margin-bottom: 32px;">
+    <div class="label" style="margin-bottom: 12px;">Generovať report</div>
+    <%= form_with url: generovat_reporty_index_path, method: :post, local: true do |f| %>
+      <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <%= f.label :datum, "Dátum" %>
+          <%= f.date_field :datum, value: Date.current, class: "form-control" %>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <%= f.label :courier_id, "Kuriér (voliteľné)" %>
+          <%= f.select :courier_id,
+                [["Všetci kuriéri", ""]] + Courier.order(:meno).map { |k| [k.meno, k.id] },
+                {}, class: "form-control" %>
+        </div>
+        <%= f.submit "Generovať", class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @reporty.any? %>
+    <% @reporty.group_by { |r| r.za_datum }.each do |datum, reporty| %>
+      <h3 class="section-title" style="margin-bottom: 16px;"><%= I18n.l(datum, format: :long) %></h3>
+      <div class="grid grid--3" style="margin-bottom: 24px;">
+        <% reporty.each do |r| %>
+          <div class="card">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+              <% if r.courier %>
+                <div style="width: 36px; height: 36px; background: var(--psi-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 13px;">
+                  <%= r.courier.meno.split.map { |s| s[0] }.join.upcase[0..1] %>
+                </div>
+                <div>
+                  <div style="font-weight: 700; font-size: 14px;"><%= r.courier.meno %></div>
+                  <div style="font-size: 11px; color: var(--psi-text-soft);"><%= r.courier.kurier_id %></div>
+                </div>
+              <% else %>
+                <div style="font-weight: 700;">Celkový report</div>
+              <% end %>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+              <div style="background: var(--psi-bg); padding: 8px; border-radius: var(--r-sm);">
+                <div style="font-size: 11px; color: var(--psi-text-soft); text-transform: uppercase;">Doručené</div>
+                <div style="font-size: 22px; font-weight: 900; color: var(--psi-success);"><%= r.pocet_dorucenych %></div>
+              </div>
+              <div style="background: var(--psi-bg); padding: 8px; border-radius: var(--r-sm);">
+                <div style="font-size: 11px; color: var(--psi-text-soft); text-transform: uppercase;">Nedoručené</div>
+                <div style="font-size: 22px; font-weight: 900; color: var(--psi-red);"><%= r.pocet_nedorucenych %></div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+              <span>Úspešnosť: <strong><%= r.uspesnost_pct %>%</strong></span>
+              <span style="color: var(--psi-warn);">⏱ <%= r.meskania %> mešk.</span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="card" style="text-align: center; padding: 48px;">
+      <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
+      <p style="color: var(--psi-text-mid); margin: 0 0 16px 0;">Žiadne reporty. Vygenerujte ich vyššie.</p>
+    </div>
+  <% end %>
+</div>

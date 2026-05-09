@@ -1,0 +1,182 @@
+<% content_for :title, "Flotila a kuriéri · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Aktuálny stav systému</div>
+  <h1 class="hero-title">Flotila &amp;<br>kuriéri.</h1>
+
+  <div style="display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;">
+    <%= link_to "+ Nové vozidlo / kuriér", new_flotila_path, class: "btn btn--primary" %>
+    <%= link_to "Export reportu",   reporty_index_path, class: "btn btn--ghost" %>
+  </div>
+
+  <%# Filtre %>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+    <button class="btn btn--dark btn--sm courier-filter-btn active" data-filter="all" onclick="filterByType('all', this)">Všetky</button>
+    <button class="btn btn--ghost btn--sm courier-filter-btn" data-filter="osobne" onclick="filterByType('osobne', this)">Osobné</button>
+    <button class="btn btn--ghost btn--sm courier-filter-btn" data-filter="dodavka" onclick="filterByType('dodavka', this)">Dodávka</button>
+    <button class="btn btn--ghost btn--sm courier-filter-btn" data-filter="kamion" onclick="filterByType('kamion', this)">Kamión</button>
+  </div>
+  <input type="search" class="form-control" placeholder="🔍  Hľadať kuriéra alebo ŠPZ..."
+         style="margin-bottom: 24px;" oninput="filterCouriers(this.value)">
+
+  <% if @kurieri.empty? %>
+    <div class="card" style="text-align: center; padding: 48px 24px;">
+      <p style="color: var(--psi-text-mid);">Žiadni kuriéri vo flotile.</p>
+      <%= link_to "Pridať prvého kuriéra", new_flotila_path, class: "btn btn--primary", style: "margin-top: 12px;" %>
+    </div>
+  <% else %>
+    <div class="grid grid--sidebar">
+      <div style="display: flex; flex-direction: column; gap: 14px;" id="courier-list">
+        <% @kurieri.each do |k| %>
+          <div class="courier"
+               data-search="<%= [k.meno, k.kurier_id, k.spz, k.lokalita].compact.join(' ').downcase %>"
+               data-type="<%= k.typ_vozidla %>">
+            <div class="courier__head">
+              <div>
+                <div class="courier__id">Kuriér <%= k.kurier_id %><% if k.spz.present? %> · <%= k.spz %><% end %></div>
+                <div class="courier__name"><%= link_to k.meno, flotila_path(k), style: "color: inherit;" %></div>
+              </div>
+              <div class="courier__icon"><%= k.vozidlo_icon %></div>
+            </div>
+
+            <div class="courier__meter">
+              <span class="label">Aktuálne zaťaženie</span>
+              <strong style="font-size: 18px;"><%= k.aktualne_balikov %>/<%= k.max_balikov %> <span style="font-size: 11px; color: var(--psi-text-soft);">balíkov</span></strong>
+            </div>
+            <div class="progress">
+              <div class="progress__bar<%= ' progress__bar--black' if k.stav == 'aktivny' %><%= ' progress__bar--red' if k.stav == 'plne_vytazeny' %>"
+                   style="width: <%= k.kapacita_pct %>%"></div>
+            </div>
+
+            <div class="courier__foot">
+              <span style="color: var(--psi-text-mid);">📍 <%= k.lokalita %></span>
+              <span class="<%= stav_class(k.stav.to_sym) %>"><%= k.stav_label %></span>
+            </div>
+
+            <%# Notifikácie kuriéra %>
+            <% neprecitane = k.notifikacie.neprecitane.count %>
+            <% if neprecitane > 0 %>
+              <div style="margin-top: 10px; padding: 8px 10px; background: #fff8e1; border-radius: var(--r-sm); border-left: 3px solid var(--psi-warn); font-size: 12px;">
+                ⚠️ <%= neprecitane %> neprecítaná/é notifikácia/e
+              </div>
+            <% end %>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 14px;">
+              <%= link_to "Detail", flotila_path(k), class: "btn btn--dark btn--sm" %>
+              <%= form_with url: nastavit_stav_flotila_path(k), method: :patch, local: true do %>
+                <%= select_tag :stav,
+                    options_for_select(Courier::STAVY.map { |s| [Courier.new(stav: s).stav_label, s] }, k.stav),
+                    class: "form-control", style: "padding: 6px 8px; font-size: 12px;",
+                    onchange: "this.form.submit()" %>
+              <% end %>
+              <%= button_to "Vymazať", flotila_path(k), method: :delete,
+                            data: { turbo_confirm: "Vymazať kuriéra #{k.meno}?" },
+                            class: "btn btn--ghost btn--sm",
+                            style: "color: var(--psi-red);" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <%# ── Detail pravý panel (Scenár 3) ─────────────────────────────── %>
+      <aside>
+        <% if @vybrany_kurier %>
+          <div class="card" style="background: var(--psi-bg-light); position: sticky; top: 88px;">
+            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div class="label">Detail vozidla</div>
+              <span class="badge badge--solid-dark"><%= @vybrany_kurier.kurier_id %></span>
+            </div>
+
+            <div style="background: var(--psi-card); border-radius: 4px; padding: 32px; text-align: center; margin-bottom: 16px;">
+              <div style="font-size: 48px;"><%= @vybrany_kurier.vozidlo_icon %></div>
+              <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--psi-text-soft); margin-top: 8px;">
+                Model: <%= @vybrany_kurier.typ_vozidla.upcase %>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+              <div>
+                <div class="label">Kapacita</div>
+                <div style="font-size: 28px; font-weight: 900;">
+                  <%= @vybrany_kurier.aktualne_balikov %>
+                  <span style="font-size: 14px; color: var(--psi-text-soft);">/ <%= @vybrany_kurier.max_balikov %></span>
+                </div>
+              </div>
+              <div>
+                <div class="label">Vyťaženie</div>
+                <div style="font-size: 28px; font-weight: 900;">
+                  <%= @vybrany_kurier.kapacita_pct %>
+                  <span style="font-size: 12px; color: var(--psi-text-soft);">%</span>
+                </div>
+              </div>
+            </div>
+
+            <%# Aktívna trasa (Scenár 3) %>
+            <% if defined?(@aktualna_trasa) && @aktualna_trasa %>
+              <div style="padding: 12px; background: var(--psi-bg); border-radius: var(--r-md); margin-bottom: 16px;">
+                <div class="label" style="margin-bottom: 6px;">Aktívna trasa</div>
+                <div style="font-size: 13px;">
+                  <%= @aktualna_trasa.teren_icon %> <%= @aktualna_trasa.teren_label %>
+                  · <%= @aktualna_trasa.dlzka %> km
+                  · odh. <%= @aktualna_trasa.odhadovany_cas %> min
+                </div>
+              </div>
+            <% end %>
+
+            <div class="map" style="height: 140px; margin-bottom: 12px;"><div class="map__pin"></div></div>
+            <div class="label">Aktuálna poloha</div>
+            <div style="font-size: 16px; font-weight: 800; color: var(--psi-red); margin-bottom: 12px;">
+              <%= @vybrany_kurier.lokalita %>
+            </div>
+
+            <%= form_with url: update_lokalita_flotila_path(@vybrany_kurier), method: :patch, local: true,
+                          style: "display: flex; gap: 6px; margin-bottom: 16px;" do %>
+              <input type="text" name="lokalita" placeholder="Nová poloha…"
+                     class="form-control" style="flex: 1; padding: 8px 10px; font-size: 13px;">
+              <button type="submit" class="btn btn--dark btn--sm">Uložiť</button>
+            <% end %>
+
+            <%= link_to "Plánovať trasu", planovanie_path, class: "btn btn--dark btn--block",
+                        style: "margin-bottom: 8px;" %>
+            <%= link_to "História jázd", flotila_path(@vybrany_kurier), class: "btn btn--ghost btn--block",
+                        style: "margin-bottom: 12px;" %>
+
+            <% if @vybrany_kurier.orders.aktivne.any? %>
+              <div class="label" style="margin-bottom: 8px;">Aktívne objednávky</div>
+              <% @vybrany_kurier.orders.aktivne.each do |o| %>
+                <%= link_to objednavka_path(o), class: "btn btn--ghost btn--sm btn--block",
+                            style: "margin-bottom: 4px; text-align: left;" do %>
+                  <span style="font-size: 11px; text-transform: uppercase;">#<%= o.order_id %></span>
+                  <span class="<%= o.stav_badge_class %>" style="float: right;"><%= o.stav_label %></span>
+                <% end %>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </aside>
+    </div>
+  <% end %>
+</div>
+
+<script>
+function filterCouriers(q) {
+  const term = q.toLowerCase().trim();
+  document.querySelectorAll("#courier-list .courier").forEach(el => {
+    el.style.display = !term || el.dataset.search.includes(term) ? "" : "none";
+  });
+}
+
+function filterByType(type, btn) {
+  document.querySelectorAll(".courier-filter-btn").forEach(b => {
+    b.classList.remove("active");
+    b.classList.remove("btn--dark");
+    b.classList.add("btn--ghost");
+  });
+  btn.classList.add("active", "btn--dark");
+  btn.classList.remove("btn--ghost");
+
+  document.querySelectorAll("#courier-list .courier").forEach(el => {
+    el.style.display = (type === "all" || el.dataset.type === type) ? "" : "none";
+  });
+}
+</script>

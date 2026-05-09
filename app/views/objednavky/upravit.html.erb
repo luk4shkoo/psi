@@ -1,0 +1,63 @@
+<% content_for :title, "Upraviť doručenie · PSI" %>
+
+<div class="container container--narrow">
+  <div class="notice">
+    <div class="notice__icon">🔔</div>
+    <div>
+      <div class="notice__title">Systémové upozornenie</div>
+      <div style="font-size: 13px;">Pokyny na doručenie boli aktualizované pre objednávku #<%= @objednavka[:id] %>.</div>
+    </div>
+  </div>
+
+  <div class="label" style="margin-bottom: 8px;">Stav: prebieha preprava</div>
+  <h1 class="hero-title hero-title--red">Poloha<br>balíka.</h1>
+
+  <div class="card card--bordered-left" style="margin-bottom: 24px;">
+    <div class="label">Nový dátum doručenia</div>
+    <div style="font-size: 22px; font-weight: 800; margin-top: 4px;"><%= @objednavka[:datum] %></div>
+  </div>
+
+  <div class="form-group">
+    <label>Miesto vyzdvihnutia</label>
+    <input class="form-control" value="Pošta Snakov" readonly>
+  </div>
+
+  <div class="form-group">
+    <label>Miesto doručenia</label>
+    <input class="form-control" value="<%= @objednavka[:miesto] %>">
+  </div>
+
+  <div class="card" style="margin-bottom: 24px; padding: 0; overflow: hidden;">
+    <div class="map" style="height: 200px;">
+      <div class="map__pin"></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr;">
+      <button class="btn" style="background: white; color: var(--psi-red); border-radius: 0; padding: 18px;">
+        🚫 Nedoručené
+      </button>
+      <button class="btn btn--ghost" style="border-radius: 0; padding: 18px;">
+        ✓ Doručené
+      </button>
+    </div>
+  </div>
+
+  <div class="card" style="background: var(--psi-bg-light); margin-bottom: 24px;">
+    <div class="label">Špeciálne pokyny</div>
+    <textarea class="form-control" rows="3" style="margin-top: 8px;">Mám tu psa Dana zazvoňte</textarea>
+  </div>
+
+  <div class="card card--red" style="margin-bottom: 16px;">
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <div style="font-size: 24px;">📦</div>
+      <div>
+        <div class="label" style="color: rgba(255,255,255,0.85);">Hmotnosť balíka</div>
+        <div style="font-size: 24px; font-weight: 900;"><%= @objednavka[:vaha] %></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <%= link_to "Označiť ako doručené", platba_objednavky_path(@objednavka[:id]), class: "btn btn--primary btn--lg btn--block" %>
+    <%= link_to "Problém?", kontakt_path, class: "btn btn--ghost btn--block" %>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<% content_for :title, "Upraviť objednávku · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Upraviť údaje</div>
+  <h1 class="hero-title">Upraviť<br>doručenie.</h1>
+  <p style="color: var(--psi-text-mid); margin-bottom: 24px;">Objednávka <strong>#<%= @objednavka.order_id %></strong></p>
+
+  <%= render "form", objednavka: @objednavka %>
+
+  <div style="margin-top: 16px; display: flex; gap: 8px;">
+    <%= link_to "← Detail",  objednavka_path(@objednavka), class: "btn btn--ghost btn--sm" %>
+    <%= button_to "Vymazať objednávku", objednavka_path(@objednavka), method: :delete,
+                 data: { turbo_confirm: "Naozaj vymazať objednávku #{@objednavka.order_id}?" },
+                 class: "btn btn--ghost btn--sm",
+                 style: "color: var(--psi-red);" %>
+  </div>
+</div>

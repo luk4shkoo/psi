@@ -1,0 +1,56 @@
+<% content_for :title, "Správa objednávok · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Správa objednávok</div>
+  <h1 class="hero-title">Vaše<br>zásielky.</h1>
+  <p style="max-width: 540px; color: var(--psi-text-mid); margin-bottom: 32px;">
+    Sledujte stav, upravujte termíny, priraďujte kuriérov a komunikujte s podporou.
+  </p>
+
+  <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+    <%= link_to "+ Nová objednávka", new_objednavka_path, class: "btn btn--primary" %>
+    <%= link_to "Plánovanie nepridelených", planovanie_path, class: "btn btn--ghost" %>
+    <%= link_to "Prístup k objednávke", pristup_objednavky_path, class: "btn btn--ghost" %>
+  </div>
+
+  <% if @objednavky.empty? %>
+    <div class="card" style="text-align: center; padding: 48px 24px;">
+      <p style="color: var(--psi-text-mid);">Zatiaľ žiadne objednávky.</p>
+      <%= link_to "Vytvoriť prvú", new_objednavka_path, class: "btn btn--primary", style: "margin-top: 12px;" %>
+    </div>
+  <% else %>
+    <div class="grid grid--3">
+      <% @objednavky.each do |o| %>
+        <div class="order">
+          <div class="order__head">
+            <div>
+              <div class="label">Objednávka</div>
+              <div class="order__id">#<%= o.order_id %></div>
+            </div>
+            <span class="<%= o.stav_badge_class %>"><%= o.stav_label %></span>
+          </div>
+          <div class="order__row">📍 <%= o.miesto_dorucenia %></div>
+          <% if o.planovany_datum %>
+            <div class="order__row">📅 <%= I18n.l(o.planovany_datum.to_date, format: :long) %></div>
+          <% end %>
+          <% if o.casove_okno.present? %>
+            <div class="order__row">⏱ <%= o.casove_okno %></div>
+          <% end %>
+          <% if o.courier %>
+            <div class="order__row">🚚 <%= o.courier.meno %></div>
+          <% end %>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px;">
+            <%= link_to "Detail",  objednavka_path(o), class: "btn btn--ghost btn--sm" %>
+            <%= link_to "Upraviť", edit_objednavka_path(o), class: "btn btn--dark btn--sm" %>
+          </div>
+          <%= button_to "Vymazať", objednavka_path(o), method: :delete,
+                       data: { turbo_confirm: "Naozaj vymazať objednávku #{o.order_id}?" },
+                       form: { style: "margin-top: 6px;" },
+                       class: "btn btn--ghost btn--sm btn--block",
+                       style: "color: var(--psi-red); width: 100%;" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

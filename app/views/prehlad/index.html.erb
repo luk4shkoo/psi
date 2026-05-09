@@ -1,0 +1,91 @@
+<% content_for :title, "Prehľad dispečera · PSI" %>
+
+<div class="container">
+  <div class="eyebrow">Denný operatívny stav</div>
+  <h1 class="hero-title hero-title--red">Stav<br>systému.</h1>
+  <p style="max-width: 540px; color: var(--psi-text-mid); margin-bottom: 32px;">
+    Aktualizovaný prehľad o 5 minútach. Systém ladí v optimálnom režime.
+  </p>
+
+  <div class="grid grid--3" style="margin-bottom: 32px;">
+    <div class="stat stat--dark">
+      <div><div class="stat__icon">📦</div><div class="stat__label">Aktívne objednávky</div></div>
+      <div class="stat__value"><%= @stats[:nedorucenych] %></div>
+    </div>
+    <div class="stat">
+      <div><div class="stat__icon">🚚</div><div class="stat__label">Aktívnych kuriérov</div></div>
+      <div class="stat__value"><%= @stats[:aktivnych_kurierov] %></div>
+    </div>
+    <div class="stat stat--dark">
+      <div><div class="stat__icon">🔧</div><div class="stat__label">Vozidlá v servise</div></div>
+      <div class="stat__value"><%= @stats[:vozidla_v_servise] %></div>
+    </div>
+  </div>
+
+  <div class="card capacity-card" style="margin-bottom: 32px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <div class="label">Vyťaženie kapacity</div>
+      <div style="font-size: 28px; font-weight: 900; color: var(--psi-red);"><%= @stats[:kapacita_percent] %>%</div>
+    </div>
+    <div class="bars">
+      <% [40, 55, 35, 70, 50, 65, 80, @stats[:kapacita_percent]].each do |h| %>
+        <div class="bar" style="height: <%= [h, 100].min %>%"></div>
+      <% end %>
+    </div>
+  </div>
+
+  <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h2 class="section-title" style="margin:0;">Akútne termíny</h2>
+    <%= link_to "Všetky objednávky →", objednavky_path, style: "font-size: 13px; color: var(--psi-red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;" %>
+  </div>
+
+  <% if @akutne_terminy.any? %>
+    <div class="grid grid--3" style="margin-bottom: 32px;">
+      <% @akutne_terminy.each_with_index do |t, idx| %>
+        <%= link_to objednavka_path(t), class: "order", style: "color: inherit; text-decoration: none;" do %>
+          <div class="order__head">
+            <div>
+              <div class="label" style="margin-bottom: 6px;">0<%= idx + 1 %> · <%= t.order_id %></div>
+              <div class="order__id"><%= t.miesto_dorucenia.to_s.split(",").first %></div>
+              <div class="order__meta" style="margin-top: 6px;"><%= t.priorita.presence || t.stav_label %></div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+            <div>
+              <div class="label">Termín</div>
+              <div class="order__time"><%= t.casove_okno&.split(" - ")&.first %></div>
+            </div>
+            <span class="<%= t.stav_badge_class %>"><%= t.stav_label %></span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="card" style="margin-bottom: 32px;">
+      <p style="color: var(--psi-text-mid); margin: 0;">Žiadne aktívne objednávky.</p>
+    </div>
+  <% end %>
+
+  <h2 class="section-title">Aktuálne pozície kuriérov</h2>
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="map">
+      <div style="position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.95); padding: 8px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Live tracking · <%= Courier.aktivni.count %> kuriérov</div>
+      <div class="map__pin"></div>
+    </div>
+    <div style="padding: 20px;">
+      <% Courier.aktivni.limit(5).each do |k| %>
+        <%= link_to flotila_path(k), style: "color: inherit; text-decoration: none;" do %>
+          <div style="display:flex; align-items:center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--psi-border);">
+            <div style="font-size: 22px;"><%= k.vozidlo_icon %></div>
+            <div style="flex: 1;">
+              <strong><%= k.meno %></strong>
+              <div style="font-size: 12px; color: var(--psi-text-soft);">📍 <%= k.lokalita %></div>
+            </div>
+            <span class="<%= stav_class(k.stav.to_sym) %>"><%= k.stav_label %></span>
+          </div>
+        <% end %>
+      <% end %>
+      <%= link_to "Celá flotila →", flotila_index_path, class: "btn btn--ghost btn--sm", style: "margin-top: 12px;" %>
+    </div>
+  </div>
+</div>

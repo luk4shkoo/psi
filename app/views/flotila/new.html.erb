@@ -1,0 +1,12 @@
+<% content_for :title, "Pridať kuriéra · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Nový kuriér</div>
+  <h1 class="hero-title hero-title--red">Pridať<br>kuriéra.</h1>
+
+  <%= render "form", courier: @courier %>
+
+  <div style="margin-top: 16px;">
+    <%= link_to "← Späť na flotilu", flotila_index_path, class: "btn btn--ghost btn--sm" %>
+  </div>
+</div>

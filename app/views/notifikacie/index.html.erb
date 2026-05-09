@@ -1,0 +1,50 @@
+<% content_for :title, "Notifikácie · PSI" %>
+
+<div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <div>
+      <div class="eyebrow">Systémové notifikácie</div>
+      <h1 class="hero-title" style="font-size: 40px;">Správy &amp; upozornenia</h1>
+    </div>
+    <% if @neprecitane_count > 0 %>
+      <%= button_to "Označiť všetky ako prečítané (#{@neprecitane_count})",
+            oznacit_vsetky_precitane_notifikacie_path,
+            method: :patch,
+            class: "btn btn--ghost btn--sm" %>
+    <% end %>
+  </div>
+
+  <% if @notifikacie.any? %>
+    <% @notifikacie.group_by { |n| n.created_at.to_date }.each do |datum, notifs| %>
+      <div class="label" style="margin-bottom: 12px;"><%= I18n.l(datum, format: :long) %></div>
+      <% notifs.each do |n| %>
+        <div class="card" style="margin-bottom: 8px; <%= n.precitana? ? "opacity: 0.6;" : "border-left: 3px solid var(--psi-red);" %>">
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div style="font-size: 22px; flex-shrink: 0;"><%= n.typ_icon %></div>
+            <div style="flex: 1;">
+              <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--psi-text-soft); margin-bottom: 4px;">
+                <%= n.typ_label %>
+                <% if n.courier %> · <%= n.courier.meno %><% end %>
+                <% if n.order %> · <%= n.order.order_id %><% end %>
+                · <%= n.created_at.strftime("%H:%M") %>
+              </div>
+              <div style="font-size: 14px; line-height: 1.5;"><%= n.sprava %></div>
+            </div>
+            <% unless n.precitana? %>
+              <%= button_to "✓", oznacit_precitanu_notifikaciu_path(n),
+                    method: :patch,
+                    class: "btn btn--ghost btn--sm",
+                    style: "flex-shrink: 0; padding: 4px 8px;" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+      <div style="margin-bottom: 24px;"></div>
+    <% end %>
+  <% else %>
+    <div class="card" style="text-align: center; padding: 48px;">
+      <div style="font-size: 48px; margin-bottom: 16px;">🔔</div>
+      <p style="color: var(--psi-text-mid); margin: 0;">Žiadne notifikácie.</p>
+    </div>
+  <% end %>
+</div>

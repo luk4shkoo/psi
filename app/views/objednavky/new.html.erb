@@ -1,0 +1,12 @@
+<% content_for :title, "Nová objednávka · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Vytvoriť novú</div>
+  <h1 class="hero-title hero-title--red">Nová<br>objednávka.</h1>
+
+  <%= render "form", objednavka: @objednavka %>
+
+  <div style="margin-top: 16px;">
+    <%= link_to "← Späť na zoznam", objednavky_path, class: "btn btn--ghost btn--sm" %>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<% content_for :title, "Prihlásenie dispečera · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Administrácia</div>
+  <h1 class="hero-title hero-title--red">Prihlásenie<br>dispečera.</h1>
+
+  <p style="color: var(--psi-text-mid); margin-bottom: 32px;">
+    Táto časť je dostupná len pre dispečerov a zamestnancov PSI. Bežní zákazníci si môžu sledovať
+    objednávku cez <%= link_to "Sledovanie zásielky", sledovanie_path, style: "color: var(--psi-red); font-weight: 700;" %>.
+  </p>
+
+  <%= form_with url: login_path, method: :post, local: true do %>
+    <div class="form-group">
+      <label>Email</label>
+      <%= email_field_tag :email, params[:email], class: "form-control", required: true, autofocus: true %>
+    </div>
+
+    <div class="form-group">
+      <label>Heslo</label>
+      <%= password_field_tag :password, nil, class: "form-control", required: true %>
+    </div>
+
+    <%= submit_tag "Prihlásiť sa →", class: "btn btn--primary btn--lg btn--block" %>
+  <% end %>
+
+  <div class="card" style="background: var(--psi-bg-light); margin-top: 24px; font-size: 13px;">
+    <strong>Demo prihlásenie:</strong>
+    <ul style="padding-left: 18px; margin: 8px 0 0 0; color: var(--psi-text-mid);">
+      <li style="list-style: disc;">admin@psi.sk &nbsp;/&nbsp; admin123</li>
+      <li style="list-style: disc;">maria@psi.sk &nbsp;/&nbsp; maria123</li>
+    </ul>
+  </div>
+</div>

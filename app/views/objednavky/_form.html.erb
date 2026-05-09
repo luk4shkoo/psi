@@ -1,0 +1,86 @@
+<%= form_with model: objednavka, url: (objednavka.persisted? ? objednavka_path(objednavka) : objednavky_path),
+              local: true do |f| %>
+
+  <% if objednavka.errors.any? %>
+    <div class="card" style="background: var(--psi-red-soft); margin-bottom: 16px;">
+      <strong>Chyby pri ukladaní:</strong>
+      <ul style="padding-left: 18px; margin: 8px 0 0 0;">
+        <% objednavka.errors.full_messages.each do |msg| %>
+          <li style="list-style: disc;"><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :order_id, "ID objednávky" %>
+    <%= f.text_field :order_id, class: "form-control", placeholder: "Auto-generované ak prázdne" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :miesto_vyzdvihnutia, "Miesto vyzdvihnutia" %>
+    <%= f.text_field :miesto_vyzdvihnutia, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :miesto_dorucenia, "Miesto doručenia *" %>
+    <%= f.text_field :miesto_dorucenia, class: "form-control", required: true %>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div class="form-group">
+      <%= f.label :velkost, "Veľkosť" %>
+      <%= f.select :velkost, Order::VELKOSTI, {}, class: "form-control" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :priorita, "Priorita" %>
+      <%= f.select :priorita, Order::PRIORITY, { include_blank: "—" }, class: "form-control" %>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div class="form-group">
+      <%= f.label :vaha_kg, "Hmotnosť (kg)" %>
+      <%= f.number_field :vaha_kg, step: 0.1, class: "form-control" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :stav, "Stav" %>
+      <%= f.select :stav, Order::STAVY.map { |s| [s.tr("_", " ").capitalize, s] }, {}, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :planovany_datum, "📅 Plánovaný dátum a čas (kalendár)" %>
+    <%= f.text_field :planovany_datum,
+        value: f.object.planovany_datum&.strftime("%Y-%m-%d %H:%M"),
+        class: "form-control psi-datepicker",
+        placeholder: "Klikni a vyber z kalendára…" %>
+    <small style="color: var(--psi-text-soft); font-size: 12px; margin-top: 4px; display: block;">
+      Klikni do políčka — otvorí sa interaktívny kalendár s výberom dátumu a času.
+    </small>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :casove_okno, "Časové okno" %>
+    <%= f.text_field :casove_okno, class: "form-control", placeholder: "napr. 14:00 - 16:30" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :courier_id, "Kuriér (voliteľné)" %>
+    <%= f.collection_select :courier_id, Courier.all, :id, :meno,
+                            { include_blank: "— Nepriradené —" }, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :polozky, "Položky (popis)" %>
+    <%= f.text_area :polozky, rows: 3, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :specialne_pokyny, "Špeciálne pokyny" %>
+    <%= f.text_area :specialne_pokyny, rows: 2, class: "form-control" %>
+  </div>
+
+  <%= f.submit (objednavka.persisted? ? "Uložiť zmeny" : "Vytvoriť objednávku"),
+              class: "btn btn--primary btn--lg btn--block" %>
+<% end %>

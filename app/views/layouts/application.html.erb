@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= content_for(:title) || "PSI · Logistický Dispečing" %></title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <link rel="stylesheet" href="/stylesheets/application.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Flatpickr — vizuálny kalendárový picker -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/material_red.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/sk.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof flatpickr === "undefined") return;
+      flatpickr.localize(flatpickr.l10ns.sk);
+
+      // Datum + cas (objednavky)
+      flatpickr(".psi-datepicker", {
+        enableTime: true,
+        time_24hr: true,
+        dateFormat: "Y-m-d H:i",
+        altInput: true,
+        altFormat: "j. F Y · H:i",
+        minuteIncrement: 15,
+        weekNumbers: true,
+        firstDayOfWeek: 1
+      });
+
+      // Iba datum (bez casu)
+      flatpickr(".psi-datepicker--date", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "j. F Y",
+        weekNumbers: true,
+        firstDayOfWeek: 1
+      });
+    });
+  </script>
+</head>
+<body>
+  <header class="psi-header">
+    <div class="psi-header__inner">
+      <%= link_to root_path, class: "psi-logo" do %>
+        <span class="psi-logo__mark">▦</span>
+        <span class="psi-logo__text">
+          <strong>PSI</strong>
+          <span class="psi-logo__sub">Logistický Dispečing</span>
+        </span>
+      <% end %>
+
+      <nav class="psi-nav" aria-label="Hlavné menu">
+        <% if dispecer? %>
+          <%# ===== Menu pre dispečera ===== %>
+          <%= nav_link_to "Prehľad",     prehlad_path %>
+          <%= nav_link_to "Plánovanie",  planovanie_path %>
+          <%= nav_link_to "Flotila",     flotila_index_path %>
+          <%= nav_link_to "Výkon",       vykon_path %>
+          <%= nav_link_to "Objednávky",  objednavky_path %>
+          <%= nav_link_to "Reporty",     "/reporty" %>
+          <% neprecitane = Notifikacia.neprecitane.count rescue 0 %>
+          <%= nav_link_to "Notifikácie#{neprecitane > 0 ? " (#{neprecitane})" : ""}", notifikacie_path %>
+          <%= nav_link_to "Kontakt",     kontakt_path %>
+        <% else %>
+          <%# ===== Menu pre verejnosť / zákazníka ===== %>
+          <%= nav_link_to "Domov",                root_path %>
+          <%= nav_link_to "Sledovať zásielku",    sledovanie_path %>
+          <%= nav_link_to "Služby",               sluzby_path %>
+          <%= nav_link_to "O nás",                o_nas_path %>
+          <%= nav_link_to "Kontakt",              kontakt_path %>
+        <% end %>
+      </nav>
+
+      <div class="psi-header__actions">
+        <% if dispecer? %>
+          <span style="font-size: 12px; color: var(--psi-text-soft); text-transform: uppercase; letter-spacing: 0.08em;">
+            👤 <%= current_user.meno %>
+          </span>
+          <%= button_to "Odhlásiť", logout_path, method: :delete,
+                       class: "btn btn--ghost btn--sm",
+                       form: { style: "display: inline;" } %>
+        <% elsif customer_order %>
+          <span style="font-size: 12px; color: var(--psi-text-soft);">
+            📦 <%= customer_order.order_id %>
+          </span>
+          <%= button_to "Odhlásiť", odhlasit_zasielku_path, method: :delete,
+                       class: "btn btn--ghost btn--sm",
+                       form: { style: "display: inline;" } %>
+        <% else %>
+          <%= link_to "Sledovať zásielku", sledovanie_path, class: "btn btn--ghost btn--sm" %>
+          <%= link_to "Prihlásenie dispečera", login_path,  class: "btn btn--primary btn--sm" %>
+        <% end %>
+        <button class="psi-burger" aria-label="Otvoriť menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <% if notice.present? %>
+    <div class="flash-notice flash-autohide"><div class="flash-notice__inner">✓ <%= notice %></div></div>
+  <% end %>
+  <% if alert.present? %>
+    <div class="flash-notice flash-notice--alert flash-autohide"><div class="flash-notice__inner">⚠ <%= alert %></div></div>
+  <% end %>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll(".flash-autohide").forEach(function(el) {
+        setTimeout(function() {
+          el.style.transition = "opacity 0.6s ease, max-height 0.6s ease";
+          el.style.opacity = "0";
+          el.style.maxHeight = "0";
+          el.style.overflow = "hidden";
+          setTimeout(function() { el.remove(); }, 700);
+        }, 4000);
+      });
+    });
+  </script>
+
+  <main class="psi-main">
+    <%= yield %>
+  </main>
+
+  <footer class="psi-footer">
+    <div class="psi-footer__inner">
+      <div class="psi-footer__col">
+        <strong>PSI Logistický Dispečing</strong>
+        <p>Systém v4.2 — riadenie kuriérov, flotily a objednávok v reálnom čase.</p>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Pre zákazníkov</h4>
+        <ul>
+          <li><%= link_to "Sledovať zásielku", sledovanie_path %></li>
+          <li><%= link_to "Služby",            sluzby_path %></li>
+          <li><%= link_to "Kontakt",           kontakt_path %></li>
+        </ul>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Spoločnosť</h4>
+        <ul>
+          <li><%= link_to "O nás",             o_nas_path %></li>
+          <li><%= link_to "Pre dispečerov",    login_path %></li>
+        </ul>
+      </div>
+      <div class="psi-footer__col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li>info@psi-dispecing.sk</li>
+          <li>+421 900 000 000</li>
+          <li>Bratislava, Slovensko</li>
+        </ul>
+      </div>
+    </div>
+    <div class="psi-footer__bottom">© <%= Time.current.year %> PSI Logistický Dispečing — všetky práva vyhradené.</div>
+  </footer>
+</body>
+</html>

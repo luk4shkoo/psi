@@ -1,0 +1,38 @@
+<% content_for :title, "Kontakt · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Spojte sa s nami</div>
+  <h1 class="hero-title hero-title--red">Kontakt.</h1>
+
+  <div class="grid grid--2" style="margin-top: 16px; margin-bottom: 32px;">
+    <div class="card">
+      <div class="label">Telefón</div>
+      <div style="font-size: 18px; font-weight: 800; margin-top: 4px;">+421 900 000 000</div>
+      <div style="color: var(--psi-text-soft); font-size: 12px; margin-top: 4px;">Po–Pi 8:00–18:00</div>
+    </div>
+    <div class="card">
+      <div class="label">E-mail</div>
+      <div style="font-size: 18px; font-weight: 800; margin-top: 4px;">info@psi-dispecing.sk</div>
+      <div style="color: var(--psi-text-soft); font-size: 12px; margin-top: 4px;">Odpovieme do 24 h</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin: 0 0 16px 0; font-size: 18px; font-weight: 800; text-transform: uppercase;">Napíšte nám</h3>
+    <%= form_with url: kontakt_path, method: :get, local: true do |f| %>
+      <div class="form-group">
+        <%= f.label :meno, "Meno" %>
+        <%= f.text_field :meno, class: "form-control" %>
+      </div>
+      <div class="form-group">
+        <%= f.label :email, "E-mail" %>
+        <%= f.email_field :email, class: "form-control" %>
+      </div>
+      <div class="form-group">
+        <%= f.label :sprava, "Správa" %>
+        <%= f.text_area :sprava, rows: 5, class: "form-control" %>
+      </div>
+      <%= f.submit "Odoslať", class: "btn btn--primary btn--lg btn--block" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,602 @@
+/* ============================================
+   PSI · Logistický Dispečing — Design System
+   Postavené podľa Figma súboru PSI
+   ============================================ */
+
+/* Flash notice (po akcii) */
+.flash-notice {
+  background: #1FA84F;
+  color: white;
+  padding: 12px 16px;
+}
+.flash-notice--alert { background: #DC1E1E; }
+.flash-notice__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Flatpickr — zladenie s našimi form-control štýlmi */
+.flatpickr-input.form-control[readonly],
+input.form-control[readonly] {
+  cursor: pointer;
+  background: var(--psi-bg);
+}
+.flatpickr-input.form-control[readonly]:focus {
+  border-color: var(--psi-red);
+  background: var(--psi-card);
+}
+
+:root {
+  /* Farebná paleta */
+  --psi-red:        #DC1E1E;
+  --psi-red-dark:   #B81818;
+  --psi-red-soft:   #F8D7D7;
+  --psi-black:      #111111;
+  --psi-text:       #1A1A1A;
+  --psi-text-mid:   #4A4A4A;
+  --psi-text-soft:  #888888;
+  --psi-bg:         #F5F5F5;
+  --psi-bg-light:   #FAFAFA;
+  --psi-card:       #FFFFFF;
+  --psi-border:     #E5E5E5;
+  --psi-border-mid: #D0D0D0;
+  --psi-success:    #1FA84F;
+  --psi-warn:       #E5A21E;
+
+  /* Typografia */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Spacing & radius */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+
+  /* Layout */
+  --max-w: 1280px;
+  --header-h: 72px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--psi-text);
+  background: var(--psi-bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--psi-red); }
+
+img { max-width: 100%; display: block; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+/* ============================================
+   TOP HEADER (bežné menu)
+   ============================================ */
+.psi-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--psi-card);
+  border-bottom: 1px solid var(--psi-border);
+}
+.psi-header__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  height: var(--header-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.psi-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.psi-logo__mark {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  background: var(--psi-black);
+  color: #fff;
+  font-size: 18px;
+  border-radius: var(--r-sm);
+}
+.psi-logo__text { display: flex; flex-direction: column; line-height: 1; }
+.psi-logo__text strong { font-size: 18px; letter-spacing: 0.04em; font-weight: 800; }
+.psi-logo__sub { font-size: 11px; color: var(--psi-text-soft); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+
+.psi-nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.psi-nav__link {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--psi-text-mid);
+  border-radius: var(--r-sm);
+  transition: background 120ms, color 120ms;
+}
+.psi-nav__link:hover { color: var(--psi-text); background: var(--psi-bg); }
+.psi-nav__link--active { color: var(--psi-card); background: var(--psi-black); }
+
+.psi-header__actions { display: flex; align-items: center; gap: 8px; }
+.psi-burger {
+  display: none;
+  background: none; border: none;
+  font-size: 22px; cursor: pointer;
+  padding: 8px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 120ms, background 120ms, color 120ms;
+  text-decoration: none;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn--primary { background: var(--psi-red); color: #fff; }
+.btn--primary:hover { background: var(--psi-red-dark); color: #fff; }
+.btn--dark { background: var(--psi-black); color: #fff; }
+.btn--dark:hover { background: #000; color: #fff; }
+.btn--ghost { background: var(--psi-bg); color: var(--psi-text); }
+.btn--ghost:hover { background: var(--psi-border); }
+.btn--outline { background: transparent; color: var(--psi-text); border: 1.5px solid var(--psi-border-mid); }
+.btn--block { width: 100%; }
+.btn--sm { padding: 8px 14px; font-size: 12px; }
+.btn--lg { padding: 16px 24px; font-size: 14px; }
+
+/* ============================================
+   LAYOUT / TYPOGRAPHY
+   ============================================ */
+.psi-main {
+  min-height: calc(100vh - var(--header-h) - 200px);
+}
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.container--narrow { max-width: 720px; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--psi-text-soft);
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 24px 0;
+}
+.hero-title--red { color: var(--psi-red); }
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 32px 0 16px 0;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--psi-text-soft);
+}
+
+/* ============================================
+   CARDS & GRIDS
+   ============================================ */
+.card {
+  background: var(--psi-card);
+  border-radius: var(--r-md);
+  padding: 20px;
+  border: 1px solid var(--psi-border);
+}
+.card--bordered-left {
+  border-left: 4px solid var(--psi-black);
+  border-top: 1px solid var(--psi-border);
+  border-right: 1px solid var(--psi-border);
+  border-bottom: 1px solid var(--psi-border);
+}
+.card--red {
+  background: var(--psi-red);
+  color: #fff;
+  border: none;
+}
+.card--red .label { color: rgba(255,255,255,0.8); }
+.card--dark {
+  background: var(--psi-black);
+  color: #fff;
+}
+
+.grid { display: grid; gap: 16px; }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--sidebar { grid-template-columns: 1fr 320px; gap: 24px; }
+
+/* ============================================
+   STATS — DASHBOARD CARDS
+   ============================================ */
+.stat {
+  background: var(--psi-card);
+  border-radius: var(--r-md);
+  padding: 24px;
+  border: 1px solid var(--psi-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+}
+.stat--dark { background: var(--psi-black); color: #fff; border: none; }
+.stat__value {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  margin: 8px 0;
+}
+.stat__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--psi-text-soft);
+}
+.stat--dark .stat__label { color: rgba(255,255,255,0.7); }
+.stat__icon {
+  font-size: 20px;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  opacity: 0.5;
+}
+
+/* Capacity bar chart */
+.capacity-card { padding: 24px; }
+.bars {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 80px;
+  margin-top: 12px;
+}
+.bar {
+  background: var(--psi-black);
+  border-radius: 2px;
+}
+
+/* ============================================
+   ORDER / DELIVERY CARDS
+   ============================================ */
+.order {
+  background: var(--psi-card);
+  border-radius: var(--r-md);
+  padding: 18px;
+  border: 1px solid var(--psi-border);
+  border-left: 4px solid var(--psi-black);
+}
+.order__head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; margin-bottom: 12px;
+}
+.order__id { font-size: 18px; font-weight: 800; }
+.order__meta { font-size: 13px; color: var(--psi-text-mid); }
+.order__row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--psi-text-mid);
+  margin-top: 4px;
+}
+.order__time {
+  font-size: 32px; font-weight: 900; color: var(--psi-red); line-height: 1;
+}
+
+/* ============================================
+   COURIERS / FLEET CARDS
+   ============================================ */
+.courier {
+  background: var(--psi-card);
+  border-radius: var(--r-md);
+  padding: 18px;
+  border: 1px solid var(--psi-border);
+  border-bottom: 2px solid var(--psi-black);
+}
+.courier__head { display: flex; justify-content: space-between; align-items: flex-start; }
+.courier__name { font-size: 18px; font-weight: 800; text-transform: uppercase; }
+.courier__id { font-size: 11px; color: var(--psi-text-soft); text-transform: uppercase; letter-spacing: 0.1em; }
+.courier__icon { font-size: 22px; }
+.courier__meter {
+  margin-top: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.progress {
+  height: 4px;
+  background: var(--psi-bg);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.progress__bar { height: 100%; background: var(--psi-red); }
+.progress__bar--black { background: var(--psi-black); }
+.courier__foot {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 14px; font-size: 13px;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.badge--green { color: var(--psi-success); }
+.badge--green::before { content: "●"; color: var(--psi-success); }
+.badge--red   { color: var(--psi-red); }
+.badge--red::before   { content: "●"; color: var(--psi-red); }
+.badge--gray  { color: var(--psi-text-soft); }
+.badge--gray::before  { content: "●"; color: var(--psi-text-soft); }
+.badge--solid-red {
+  background: var(--psi-red); color: #fff;
+}
+.badge--solid-dark {
+  background: var(--psi-black); color: #fff;
+}
+.badge--label {
+  background: var(--psi-bg);
+  color: var(--psi-text-mid);
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 6px;
+  color: var(--psi-text);
+}
+.form-control {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--psi-bg);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 120ms;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--psi-red);
+  background: var(--psi-card);
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--r-sm);
+  color: var(--psi-text-soft);
+  cursor: pointer;
+}
+.tab--active { background: var(--psi-black); color: #fff; }
+
+/* ============================================
+   MAP PLACEHOLDER
+   ============================================ */
+.map {
+  background: linear-gradient(135deg, #E8E8E8 0%, #D8D8D8 100%);
+  background-image:
+    linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-radius: var(--r-md);
+  height: 240px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.map__pin {
+  width: 32px; height: 40px;
+  position: relative;
+}
+.map__pin::before {
+  content: "";
+  width: 32px; height: 32px;
+  background: var(--psi-red);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  position: absolute;
+  top: 0; left: 0;
+}
+.map__pin::after {
+  content: "";
+  width: 12px; height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px; left: 10px;
+  z-index: 2;
+}
+
+/* ============================================
+   SYSTEM NOTIFICATION
+   ============================================ */
+.notice {
+  display: flex; gap: 12px;
+  padding: 14px 16px;
+  background: var(--psi-bg);
+  border-radius: var(--r-md);
+  margin-bottom: 16px;
+}
+.notice__icon { font-size: 20px; }
+.notice__title {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--psi-text-soft);
+  margin-bottom: 4px;
+}
+
+/* ============================================
+   PROGRESS LINE (na ceste)
+   ============================================ */
+.tracker {
+  height: 6px; background: var(--psi-bg);
+  border-radius: 3px; overflow: hidden;
+}
+.tracker__fill {
+  height: 100%;
+  background: var(--psi-red);
+}
+
+/* ============================================
+   TABLES (rebríček)
+   ============================================ */
+.rank-row {
+  display: grid;
+  grid-template-columns: 60px 60px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--psi-border);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row__no {
+  font-size: 28px; font-weight: 900; color: var(--psi-text-mid);
+}
+.rank-row__avatar {
+  width: 44px; height: 44px;
+  background: var(--psi-bg);
+  border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 14px;
+}
+.rank-row__name { font-weight: 800; text-transform: uppercase; }
+.rank-row__meta { font-size: 12px; color: var(--psi-text-soft); margin-top: 2px; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.psi-footer {
+  background: var(--psi-black);
+  color: #fff;
+  margin-top: 64px;
+}
+.psi-footer__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 48px 24px 32px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+.psi-footer__col h4 {
+  font-size: 12px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin: 0 0 12px 0; color: rgba(255,255,255,0.7);
+}
+.psi-footer__col ul li {
+  padding: 4px 0;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+}
+.psi-footer__col ul li a:hover { color: var(--psi-red); }
+.psi-footer__col p { color: rgba(255,255,255,0.7); margin: 8px 0 0 0; font-size: 13px; }
+.psi-footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 960px) {
+  .psi-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0; right: 0;
+    background: var(--psi-card);
+    flex-direction: column;
+    padding: 16px;
+    border-bottom: 1px solid var(--psi-border);
+    display: none;
+  }
+  body.nav-open .psi-nav { display: flex; }
+  .psi-burger { display: block; }
+  .psi-header__actions .btn { display: none; }
+  .psi-header__actions .btn--primary { display: inline-flex; }
+
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .grid--sidebar { grid-template-columns: 1fr; }
+  .psi-footer__inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .grid--3, .grid--4, .grid--2 { grid-template-columns: 1fr; }
+  .psi-footer__inner { grid-template-columns: 1fr; }
+  .hero-title { font-size: 44px; }
+  .container { padding: 20px 16px; }
+}

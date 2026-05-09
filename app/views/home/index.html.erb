@@ -1,0 +1,56 @@
+<% content_for :title, "PSI · Logistický Dispečing" %>
+
+<div class="container">
+  <div class="eyebrow">Logistika v reálnom čase</div>
+  <h1 class="hero-title">Doručíme<br><span class="hero-title--red">načas.</span></h1>
+  <p style="max-width: 620px; font-size: 18px; color: var(--psi-text-mid); line-height: 1.6; margin-bottom: 32px;">
+    PSI Logistický Dispečing je systém štvrtej generácie pre riadenie kuriérov, flotily
+    a zásielok. Pre zákazníkov rýchle sledovanie, pre dispečerov plná kontrola.
+  </p>
+
+  <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 64px;">
+    <%= link_to "📦 Sledovať moju zásielku", sledovanie_path, class: "btn btn--primary btn--lg" %>
+    <%= link_to "Naše služby", sluzby_path, class: "btn btn--ghost btn--lg" %>
+  </div>
+
+  <div class="grid grid--3" style="margin-bottom: 64px;">
+    <div class="stat">
+      <div><div class="stat__icon">⚡</div><div class="stat__label">Express doručenie</div></div>
+      <div class="stat__value">2h</div>
+    </div>
+    <div class="stat stat--dark">
+      <div><div class="stat__icon">📊</div><div class="stat__label">Včasnosť doručenia</div></div>
+      <div class="stat__value">98%</div>
+    </div>
+    <div class="stat">
+      <div><div class="stat__icon">🛰</div><div class="stat__label">Live tracking</div></div>
+      <div class="stat__value">24/7</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Ako to funguje</h2>
+  <div class="grid grid--3" style="margin-bottom: 48px;">
+    <div class="card">
+      <div style="font-size: 40px; margin-bottom: 12px;">📦</div>
+      <h3 style="margin: 0 0 8px 0; font-weight: 800; text-transform: uppercase;">1. Objednajte</h3>
+      <p style="color: var(--psi-text-mid); font-size: 14px; margin: 0;">Vyplníte údaje o zásielke a dostanete jedinečné ID + heslo.</p>
+    </div>
+    <div class="card">
+      <div style="font-size: 40px; margin-bottom: 12px;">🚚</div>
+      <h3 style="margin: 0 0 8px 0; font-weight: 800; text-transform: uppercase;">2. Vyzdvihneme</h3>
+      <p style="color: var(--psi-text-mid); font-size: 14px; margin: 0;">Dispečer priradí najbližšieho voľného kuriéra a my prevezmeme balík.</p>
+    </div>
+    <div class="card">
+      <div style="font-size: 40px; margin-bottom: 12px;">📍</div>
+      <h3 style="margin: 0 0 8px 0; font-weight: 800; text-transform: uppercase;">3. Sledujete</h3>
+      <p style="color: var(--psi-text-mid); font-size: 14px; margin: 0;">Pomocou ID a hesla si zobrazíte aktuálnu polohu kuriéra a stav doručenia.</p>
+    </div>
+  </div>
+
+  <div class="card card--red" style="text-align: center;">
+    <h3 style="margin: 0 0 8px 0; font-size: 24px; font-weight: 800; text-transform: uppercase;">Ste dispečer?</h3>
+    <p style="margin: 0 0 16px 0; opacity: 0.9;">Prihláste sa do administračnej časti a riaďte celú flotilu.</p>
+    <%= link_to "Prihlásenie dispečera", login_path, class: "btn btn--lg",
+                style: "background: white; color: var(--psi-red);" %>
+  </div>
+</div>

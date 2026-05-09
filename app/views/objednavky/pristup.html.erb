@@ -1,0 +1,30 @@
+<% content_for :title, "Prístup k objednávke · PSI" %>
+
+<div class="container container--narrow">
+  <div class="eyebrow">Správa objednávok</div>
+  <h1 class="hero-title hero-title--red">Prístup k<br>objednávke.</h1>
+
+  <p style="color: var(--psi-text-mid); margin-bottom: 32px;">
+    Zadajte svoje logistické údaje pre zobrazenie stavu v reálnom čase a správu podrobností o zásielke.
+  </p>
+
+  <%= form_tag pristup_objednavky_path, method: :post do %>
+    <div class="form-group">
+      <label style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; display: block;">ID objednávky</label>
+      <%= text_field_tag :id_objednavky, nil, class: "form-control", placeholder: "ORD-000000" %>
+    </div>
+
+    <div class="form-group">
+      <label style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; display: block;">Heslo</label>
+      <%= password_field_tag :heslo, nil, class: "form-control", placeholder: "••••••••" %>
+    </div>
+
+    <%= submit_tag "Pristúpiť k objednávke →", class: "btn btn--primary btn--lg btn--block" %>
+
+    <div style="margin-top: 24px;">
+      <a href="#" style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--psi-text); border-bottom: 1px solid var(--psi-text); padding-bottom: 2px;">
+        Zabudnuté heslo?
+      </a>
+    </div>
+  <% end %>
+</div>
